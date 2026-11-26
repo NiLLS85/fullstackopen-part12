@@ -14,5 +14,11 @@
     "morgan": "^1.10.1",
     "nodemon": "^3.1.14",
     "redis": "^5.11.0"
+  },
+  "nodemonConfig": {
+    "ignore": [
+      "mongo_data/*",
+      "redis_data/*"
+    ]
   }
 }
