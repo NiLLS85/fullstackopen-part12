@@ -1,0 +1,43 @@
+# Agenda telefónica: entorno de desarrollo (ejercicio 22).
+# Solo Nginx publica un puerto: http://localhost:8080
+services:
+  app:
+    image: phonebook-front-dev
+    build:
+      context: ./frontend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./frontend/:/usr/src/app
+      - /usr/src/app/node_modules
+
+  server:
+    image: phonebook-back-dev
+    build:
+      context: ./backend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./backend/:/usr/src/app
+      - /usr/src/app/node_modules
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/phonebookApp
+      - PORT=3001
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    volumes:
+      - mongo_data_dev:/data/db
+
+  nginx:
+    image: nginx:1.29
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8080:80
+    depends_on:
+      - app
+      - server
+
+volumes:
+  mongo_data_dev:
