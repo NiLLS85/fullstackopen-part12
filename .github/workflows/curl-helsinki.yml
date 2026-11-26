@@ -1,0 +1,14 @@
+name: Ejercicio 1 (curl)
+
+on:
+  push:
+    branches: [ejercicio-1-curl]
+
+jobs:
+  curl:
+    runs-on: ubuntu-latest
+    steps:
+      - name: curl http://helsinki.fi
+        run: |
+          echo "$ curl http://helsinki.fi"
+          curl http://helsinki.fi
