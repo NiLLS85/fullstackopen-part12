@@ -1,0 +1,27 @@
+$ docker exec -it todo-backend-redis-1 redis-cli
+127.0.0.1:6379> KEYS *
+1) "added_todos"
+127.0.0.1:6379> GET added_todos
+"2"
+127.0.0.1:6379> SET added_todos 9001
+OK
+127.0.0.1:6379> GET added_todos
+"9001"
+127.0.0.1:6379> exit
+$ curl http://localhost:3000/statistics; echo
+{"added_todos":9001}
+$ curl -X POST -H "Content-Type: application/json" -d '{"text": "Comprobar el contador desde redis-cli"}' http://localhost:3000/todos; echo
+{"text":"Comprobar el contador desde redis-cli","done":false,"_id":"6b08321aa366fdea8a7e8115","__v":0}
+$ docker exec -it todo-backend-redis-1 redis-cli GET added_todos
+"9002"
+$ docker exec -it todo-backend-redis-1 redis-cli DEL added_todos
+(integer) 1
+$ curl http://localhost:3000/statistics; echo
+{"added_todos":0}
+$ curl -X POST -H "Content-Type: application/json" -d '{"text": "Contador tras borrar la clave"}' http://localhost:3000/todos; echo
+{"text":"Contador tras borrar la clave","done":false,"_id":"6b083220a366fdea8a7e8117","__v":0}
+$ curl http://localhost:3000/statistics; echo
+{"added_todos":1}
+$ exit
+exit
+

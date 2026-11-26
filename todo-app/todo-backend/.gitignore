@@ -59,3 +59,7 @@ typings/
 
 # next.js build output
 .next
+
+# Datos de los contenedores en desarrollo
+mongo_data
+redis_data

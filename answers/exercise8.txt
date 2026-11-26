@@ -1,0 +1,77 @@
+$ docker compose -f docker-compose.dev.yml up -d
+$ docker exec -it todo-backend-mongo-1 bash
+root@e72e4260274b:/# stty cols 160 rows 40
+root@e72e4260274b:/# mongosh -u root -p example
+Current Mongosh Log ID:	6b08314949314d650b4feb28
+Connecting to:		mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.2
+Using MongoDB:		9.0.8
+Using Mongosh:		2.14.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, pseudo-anonymous usage data is collected from interactive and agentic sessions only, and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+ ------
+   The server generated these startup warnings when booting
+   2026-11-26T13:16:29.049+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2026-11-26T13:16:29.394+00:00: Soft rlimits for open file descriptors too low
+   2026-11-26T13:16:29.394+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-11-26T13:16:29.394+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-11-26T13:16:29.394+00:00: We suggest setting the contents of sysfsFile to 0.
+------
+
+test> show dbs
+admin         100.00 KiB
+config         12.00 KiB
+local          40.00 KiB
+the_database   40.00 KiB
+test> use the_database
+switched to db the_database
+the_database> show collections
+todos
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b08312be504cc7d4736ad97'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b08312be504cc7d4736ad98'),
+    text: 'Learn about containers',
+    done: false
+  }
+]
+the_database> db.todos.insertOne({ text: "Increase the number of tools in my tool belt", done: false })
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b08315549314d650b4feb29')
+}
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b08312be504cc7d4736ad97'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b08312be504cc7d4736ad98'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6b08315549314d650b4feb29'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]
+the_database> exit
+root@e72e4260274b:/# exit
+exit
+
+
+# Comprobación desde la aplicación Express (fuera del contenedor, con MONGO_URL apuntando a localhost:3456)
+$ curl http://localhost:3000/todos
+[{"_id":"6b08312be504cc7d4736ad97","text":"Write code","done":true},{"_id":"6b08312be504cc7d4736ad98","text":"Learn about containers","done":false},{"_id":"6b08315549314d650b4feb29","text":"Increase the number of tools in my tool belt","done":false}]
