@@ -1,0 +1,12 @@
+$ docker container run -it --name fso-ubuntu ubuntu bash
+root@39cb45203463:/# stty cols 160 rows 40
+root@39cb45203463:/# mkdir -p /usr/src/app
+root@39cb45203463:/# touch /usr/src/app/index.js
+root@39cb45203463:/# ls -la /usr/src/app
+total 8
+drwxr-xr-x 2 root root 4096 Nov 26 13:04 .
+drwxr-xr-x 1 root root 4096 Nov 26 13:04 ..
+-rw-r--r-- 1 root root    0 Nov 26 13:04 index.js
+root@39cb45203463:/# exit
+exit
+
