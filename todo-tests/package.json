@@ -8,10 +8,14 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:debug": "playwright test --debug"
   },
-  "keywords": ["playwright", "e2e", "testing"],
+  "keywords": [
+    "playwright",
+    "e2e",
+    "testing"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "@playwright/test": "^1.48.0"
+    "@playwright/test": "^1.65.1"
   }
 }
